@@ -59,3 +59,21 @@ main { max-width: 720px; margin: auto; padding: 24px; }
   margin-top: 12px; padding: 8px 14px; border-radius: 8px;
   background: #3548d4; color: white; }
 .action:disabled { background: #39455b; color: #e4eaf4; cursor: default; }
+/* Java 11: njoftimet */
+.njoftimet { position: fixed; top: 12px; right: 12px; z-index: 20;
+  max-width: calc(100vw - 24px); }
+.zilja { min-height: 44px; padding: 8px 14px; border: 1px solid #8090aa;
+  border-radius: 999px; background: #121c33; color: #edf2fc;
+  font: inherit; cursor: pointer; }
+.njoftimet-lista { margin-top: 8px; width: 320px; max-width: 100%;
+  max-height: 60vh; overflow-y: auto; border: 1px solid #8090aa;
+  border-radius: 12px; padding: 12px; background: #121c33;
+  display: grid; gap: 10px; }
+.njoftim { border: 1px solid #39455b; border-radius: 8px; padding: 10px;
+  display: grid; gap: 6px; }
+.njoftim-palexuar { border-color: #89ddff; }
+.njoftim small { color: #b8c4da; }
+.njoftimet-offline { margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+  background: #3a2f12; color: #ffe9a8; font-size: 0.9rem; }
+.toast { margin-top: 8px; padding: 10px 14px; border-radius: 8px;
+  background: #1b6b3a; color: #fff; }

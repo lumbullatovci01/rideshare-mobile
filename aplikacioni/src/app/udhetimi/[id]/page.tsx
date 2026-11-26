@@ -5,6 +5,7 @@ import { profiliIm } from "@/lib/lejet";
 import VendtakimiForm from "@/components/VendtakimiForm";
 import PreferimButton from "@/components/PreferimButton";
 import { aEKaPreferuar } from "@/lib/preferimet";
+import { lexoGjendjen, type Kerkesa } from "@/lib/kerkesat";
 
 export const dynamic = "force-dynamic";
 
@@ -15,10 +16,19 @@ export default async function Detajet({
   let udhetim;
   let profili;
   let preferuar = false;
+  let kerkesat: Kerkesa[] = [];
+  let eshtePronar = false;
   try {
     udhetim = await gjejUdhetimin(id);
     profili = await profiliIm();
     preferuar = await aEKaPreferuar(id);
+    if (profili?.roli === "shofer") {
+      const g = await lexoGjendjen(id);
+      if (g.kod === "ok" && g.gjendja.eshtePronar) {
+        eshtePronar = true;
+        kerkesat = g.gjendja.kerkesat;
+      }
+    }
   } catch {
     return (
       <main>
@@ -43,6 +53,24 @@ export default async function Detajet({
         fillimishtPreferuar={preferuar}
       />
       <VendtakimiForm />
+      {eshtePronar && (
+        <section>
+          <h2>Kërkesat për këtë udhëtim</h2>
+          {kerkesat.length === 0 ? (
+            <p>Ende pa kërkesa.</p>
+          ) : (
+            <ul>
+              {kerkesat.map((k) => (
+                <li key={k.id}>
+                  K-{k.id} · {k.udhetarEmri} ·{" "}
+                  {k.statusi === "e_pranuar" ? "U pranua" : "Në pritje"} ·{" "}
+                  <Link href={`/kerkesa/${k.id}`}>Hap</Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       {profili?.roli === "shofer" ? (
         <button className="action" disabled>Vetëm lexim</button>
       ) : udhetim.vende > 0 ? (
