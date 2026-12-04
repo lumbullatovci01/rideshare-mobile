@@ -36,16 +36,16 @@ Nuk publikoj kredenciale, cookies, token-e ose DATABASE_URL.
 - Sesioni dhe roli: `aplikacioni/src/lib/lejet.ts`, funksioni `profiliIm`, qe lexon sesionin me `getServerSession` dhe rolin nga databaza, jo nga telefoni.
 - Kontrolli i pronarit: ne SQL te `pranoKerkesen`, kushti `shofer_id = ${p.id}` ne udhetim.
 - Skema: `schema-java10.sql`, `schema-java11.sql` dhe `schema-java12.sql` (CHECK `vende >= 0`).
-- Si lidhen statusi dhe vendet: nje komande SQL e vetme me CTE. Fillimisht `SELECT ... FOR UPDATE` e bllokon udhetimin, pastaj ne te njejten komande ndryshon statusi i kerkeses (vetem nese ishte `ne_pritje`), ulet vendi dhe krijohet njoftimi. Nese nje kusht dështon, asnje pjese nuk ruhet. Pranimi i dyte pret bllokimin, e rilexon `vende > 0`, e gjen 0 dhe nuk ndryshon asgje.
+- Si lidhen statusi dhe vendet: nje komande SQL e vetme me CTE. Fillimisht `SELECT ... FOR UPDATE` e bllokon udhetimin, pastaj ne te njejten komande ndryshon statusi i kerkeses (vetem nese ishte `ne_pritje`), ulet vendi dhe krijohet njoftimi. Nese nje kusht deshton, asnje pjese nuk ruhet. Pranimi i dyte pret bllokimin, e rilexon `vende > 0`, e gjen 0 dhe nuk ndryshon asgje.
 - Testi: provat u bene manualisht nga Console dhe Neon SQL Editor, jo si test automatik ne kod.
-- Linku i aplikacionit: (shtoje linkun e Vercel ketu)
+- Linku i aplikacionit: https://aplikacioni-five.vercel.app
 
 ## Prova me kolegun
 Nuk e kam bere ende kete prove me koleg. Do ta shtoj ketu kur ta bej (ID/rendi i zgjedhur nga kolegu, parashikimi im dhe rezultati).
 
 ## Kufizimi dhe përmirësimi
 - Nuk shkrova test automatik; provat ishin manuale.
-- Garen e provova nga nje klient me `Promise.all`; nuk e mata kohen e saktë te mbivendosjes ne server.
+- Garen e provova nga nje klient me `Promise.all`; nuk e mata kohen e sakte te mbivendosjes ne server.
 - Ne te dyja renditjet fitoi kerkesa 4; numri i pranimeve mbeti 1, por nuk e kam prove qe fituesi ndryshon.
 - Nuk e provova rastin kur ruajtja ne databaze deshton (503).
 - Pamjen e udhetareve pas rileximit nuk e provova ne ekran.
