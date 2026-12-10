@@ -55,6 +55,22 @@ a { color: #89ddff; }
 main { max-width: 720px; margin: auto; padding: 24px; }
 .trip-list { display: grid; gap: 16px; }
 .trip-card { border: 1px solid #8090aa; border-radius: 12px; padding: 18px; }
+.trip-card-meta { color: #b8c4da; font-size: 0.9rem; }
+.trip-actions { display: grid; gap: 8px; }
+.trip-actions .action { justify-content: center; }
+.search-form { margin: 20px 0; }
+.search-form label { display: block; margin-bottom: 8px; }
+.search-controls { display: flex; align-items: center; gap: 8px; }
+.search-controls input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px;
+  border: 1px solid #8090aa; border-radius: 8px; background: #0b1220; color: #edf2fc;
+  font: inherit; }
+.search-controls .action { margin-top: 0; border: 0; cursor: pointer; }
+.route-map { position: relative; width: 100%; aspect-ratio: 16 / 6;
+  margin: 16px 0; overflow: hidden; border: 1px solid #8090aa;
+  border-radius: 12px; background: #1b3854; }
+.route-map img { object-fit: cover; }
+.route-map figcaption { position: absolute; right: 12px; bottom: 12px;
+  padding: 6px 10px; border-radius: 6px; background: #0b1220cc; color: #edf2fc; }
 .action { display: inline-flex; align-items: center; min-height: 44px;
   margin-top: 12px; padding: 8px 14px; border-radius: 8px;
   background: #3548d4; color: white; }

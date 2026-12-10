@@ -13,7 +13,8 @@ INSERT INTO udhetimet (id, nisja, destinacioni, ora, vendtakimi, vende)
 VALUES
   ('1', 'Prishtinë', 'AAB', '08:00', 'Stacioni i autobusëve', 2),
   ('2', 'Fushë Kosovë', 'AAB', '08:15', 'Te stacioni kryesor', 1),
-  ('3', 'Lipjan', 'AAB', '07:45', 'Qendra e qytetit', 0)
+  ('3', 'Lipjan', 'AAB', '07:45', 'Qendra e qytetit', 0),
+  ('103', 'Gjilan', 'AAB', '08:00', 'Qendra e qytetit', 3)
 ON CONFLICT (id) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS profilet (

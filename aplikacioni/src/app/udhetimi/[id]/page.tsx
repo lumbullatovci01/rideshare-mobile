@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 import { profiliIm } from "@/lib/lejet";
@@ -44,6 +45,15 @@ export default async function Detajet({
     <main>
       <Link href="/">← Kthehu te lista</Link>
       <h1>{udhetim.nisja} → {udhetim.destinacioni}</h1>
+      <figure className="route-map">
+        <Image
+          src="/route-map.svg"
+          alt={`Hartë skematike nga ${udhetim.nisja} në ${udhetim.destinacioni}`}
+          fill
+          sizes="(max-width: 720px) 100vw, 672px"
+        />
+        <figcaption>{udhetim.nisja} → {udhetim.destinacioni}</figcaption>
+      </figure>
       <p>Ora: {udhetim.ora}</p>
       <p>Vendtakimi: {udhetim.vendtakimi}</p>
       <p>Vende të lira: {udhetim.vende}</p>

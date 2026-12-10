@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Pwa from "@/components/Pwa";
-import Njoftimet from "@/components/Njoftimet";
+import NjoftimetDiferuara from "@/components/NjoftimetDiferuara";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="sq" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <Pwa />
-        <Njoftimet />
+        <NjoftimetDiferuara />
         {children}
       </body>
     </html>

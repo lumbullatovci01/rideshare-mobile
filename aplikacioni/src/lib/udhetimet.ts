@@ -10,12 +10,19 @@ export type Udhetim = {
   vende: number;
 };
 
-export async function lexoUdhetimet(): Promise<Udhetim[]> {
+export async function lexoUdhetimet(nisja?: string): Promise<Udhetim[]> {
   const sql = getSql();
-  const rows = await sql`
-    SELECT id, nisja, destinacioni, ora, vendtakimi, vende
-    FROM udhetimet ORDER BY id
-  `;
+  const rows = nisja
+    ? await sql`
+        SELECT id, nisja, destinacioni, ora, vendtakimi, vende
+        FROM udhetimet
+        WHERE lower(nisja) = lower(${nisja})
+        ORDER BY id
+      `
+    : await sql`
+        SELECT id, nisja, destinacioni, ora, vendtakimi, vende
+        FROM udhetimet ORDER BY id
+      `;
   return rows as Udhetim[];
 }
 
