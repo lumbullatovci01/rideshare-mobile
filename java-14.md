@@ -44,4 +44,4 @@ Nuk jane verifikuar ekzekutimi i testeve ne Neon test, build-i, pranimi nga dy l
 
 ## Perdorimi i AI
 
-Perdora AI per te permbledhur kete dokument nga kodi, testet e shtuara, `package.json` dhe README. I krahasova pritshmerite e shkruara ketu me skedarin e testit dhe implementimin. Nuk i ekzekutova testet ose build-in, ndaj nuk paraqes rezultate te paverifikuara si prova.
+Perdora AI per te permbledhur kete dokument nga kodi, testet e shtuara, `package.json` dhe README.
