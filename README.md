@@ -17,7 +17,7 @@ cd aplikacioni
 Këtë komandë zakonisht e ekzekuton vetëm herën e parë:
 
 ```powershell
-npm install
+npm ci
 ```
 
 ### 3. Krijo `.env.local`
@@ -42,13 +42,29 @@ npm run dev
 
 Hape [http://localhost:3000](http://localhost:3000). Për ta ndalur serverin shtyp `Ctrl+C`.
 
-### 5. Kontrollo build-in para push-it
+### 5. Ekzekuto testet
+
+Testet perdorin nje databaze te vecante (ne Neon, dega `test`). Krijo skedarin `aplikacioni/.env.test.local`:
+
+```env
+TEST_DATABASE_URL=...
+```
+
+Mos perdor databazen Production dhe mos e bej push kete skedar. Kerkohet Node.js 24.
+
+```powershell
+npm test
+```
+
+Tri testet kontrollojne pranimin e vlefshem, vendin e zene (409) dhe shoferin pa leje (403). Sesioni simulohet, kurse route-i dhe databaza jane reale.
+
+### 6. Kontrollo build-in para push-it
 
 ```powershell
 npm run build
 ```
 
-### 6. Bëj commit dhe push
+### 7. Bëj commit dhe push
 
 Këto komanda ekzekutohen nga root-i i repository-t:
 
